@@ -5,6 +5,8 @@ import "../globals.css";
 import { dir, getDictionary, hasLocale, locales } from "@/lib/dictionaries";
 import { GrainOverlay } from "@/components/GrainOverlay";
 import { CustomCursor } from "@/components/CustomCursor";
+import { Nav } from "@/components/Nav";
+import { Footer } from "@/components/sections/Footer";
 
 const anton = Anton({
   weight: "400",
@@ -54,6 +56,7 @@ export default async function RootLayout({
 }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
   if (!hasLocale(lang)) notFound();
+  const dict = await getDictionary(lang);
 
   return (
     <html
@@ -63,7 +66,9 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <body className="bg-ink text-bone selection:bg-bone selection:text-ink">
+        <Nav lang={lang} dict={dict} />
         {children}
+        <Footer dict={dict} lang={lang} />
         <GrainOverlay />
         <CustomCursor />
       </body>

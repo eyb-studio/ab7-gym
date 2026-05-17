@@ -1,9 +1,15 @@
 import { Reveal } from "@/components/Reveal";
 import type { Dictionary } from "@/lib/dictionaries";
+import { whatsappLink } from "@/lib/whatsapp";
 
 type Props = { dict: Dictionary };
 
+const DIRECTIONS_URL =
+  "https://maps.google.com/?q=AB7+GYM+Al+Hamidiya+1+Ajman";
+
 export function FinalCTA({ dict }: Props) {
+  const wa = whatsappLink(dict.cta.phone);
+
   return (
     <section
       id="contact"
@@ -42,7 +48,7 @@ export function FinalCTA({ dict }: Props) {
               {dict.cta.call} · {dict.cta.phone}
             </a>
             <a
-              href={`https://wa.me/971${dict.cta.phone.replace(/[\s0]/g, "").slice(0, 9)}`}
+              href={wa}
               target="_blank"
               rel="noopener noreferrer"
               className="border border-bone/40 px-8 py-4 text-mono text-bone transition-all hover:border-bone"
@@ -50,7 +56,7 @@ export function FinalCTA({ dict }: Props) {
               {dict.cta.whatsapp}
             </a>
             <a
-              href="https://maps.google.com/?q=Alpha+Gym+Sharjah+Industrial+Area+6"
+              href={DIRECTIONS_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="border border-bone/40 px-8 py-4 text-mono text-bone transition-all hover:border-bone"

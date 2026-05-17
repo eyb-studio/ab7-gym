@@ -2,11 +2,11 @@
 
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
-import type { Dictionary } from "@/lib/dictionaries";
+import type { Dictionary, Locale } from "@/lib/dictionaries";
 
-type Props = { dict: Dictionary };
+type Props = { dict: Dictionary; lang: Locale };
 
-export function Hero({ dict }: Props) {
+export function Hero({ dict, lang }: Props) {
   const ref = useRef<HTMLElement>(null);
   // Scroll-driven effects only — entrance animations are pure CSS (see globals.css)
   const { scrollYProgress } = useScroll({
@@ -79,7 +79,7 @@ export function Hero({ dict }: Props) {
             style={{ ["--reveal-delay" as string]: "0.9s" }}
           >
             <a
-              href="#membership"
+              href={`/${lang}/packages`}
               className="group relative overflow-hidden border border-bone bg-bone px-8 py-4 text-mono text-ink transition-all hover:bg-transparent hover:text-bone"
             >
               <span className="relative z-10">{dict.hero.cta_primary}</span>

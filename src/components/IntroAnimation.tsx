@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const STAGE_DRAW = 1500; // ms — outline stroke draws in
-const STAGE_FILL = 900; // ms — outline → filled W, ALPHA fades in
+const STAGE_FILL = 900; // ms — outline → filled mark, AB7 fades in
 const STAGE_HOLD = 600; // ms — let the logo breathe
 const STAGE_EXIT = 700; // ms — overlay fades out
 const TOTAL = STAGE_DRAW + STAGE_FILL + STAGE_HOLD + STAGE_EXIT;
@@ -63,62 +63,57 @@ export function IntroAnimation() {
 
       <div className="alpha-intro-stage relative w-[min(70vw,460px)] text-bone">
         <svg viewBox="0 0 240 280" className="h-auto w-full" aria-hidden>
-          {/* Outline that draws via CSS */}
+          {/* Outline frame that draws via CSS */}
           <g
             className="alpha-intro-outline"
             fill="none"
             stroke="currentColor"
-            strokeWidth={1.8}
+            strokeWidth={2.2}
             strokeLinejoin="miter"
             strokeLinecap="square"
           >
             <path
               className="alpha-intro-stroke alpha-intro-stroke-1"
-              d="M20 25 L70 25 L120 150 L100 150 L60 50 L40 50 Z"
-            />
-            <path
-              className="alpha-intro-stroke alpha-intro-stroke-2"
-              d="M220 25 L170 25 L120 150 L140 150 L180 50 L200 50 Z"
-            />
-            <path
-              className="alpha-intro-stroke alpha-intro-stroke-3"
-              d="M75 35 L120 138 L165 35 L150 35 L120 100 L90 35 Z"
-            />
-            <path
-              className="alpha-intro-stroke alpha-intro-stroke-4"
-              d="M117 60 L123 60 L123 120 L117 120 Z"
+              d="M40 30 L200 30 L200 190 L40 190 Z"
             />
           </g>
 
-          {/* Filled W (fades in after outline draws) */}
+          {/* "7" — fades in after outline draws */}
           <g className="alpha-intro-fill" fill="currentColor">
-            <path d="M20 25 L70 25 L120 150 L100 150 L60 50 L40 50 Z" />
-            <path d="M220 25 L170 25 L120 150 L140 150 L180 50 L200 50 Z" />
-            <path d="M75 35 L120 138 L165 35 L150 35 L120 100 L90 35 Z" />
-            <path d="M117 60 L123 60 L123 120 L117 120 Z" />
+            <text
+              x="120"
+              y="160"
+              textAnchor="middle"
+              fontFamily="var(--font-anton), 'Anton', sans-serif"
+              fontSize="140"
+              letterSpacing="-4"
+              fill="currentColor"
+            >
+              7
+            </text>
           </g>
 
-          {/* ALPHA wordmark */}
+          {/* AB7 wordmark */}
           <text
             className="alpha-intro-wordmark"
             x="120"
-            y="215"
+            y="225"
             textAnchor="middle"
             fontFamily="var(--font-anton), 'Anton', sans-serif"
-            fontSize="40"
-            letterSpacing="5"
+            fontSize="34"
+            letterSpacing="8"
             fill="currentColor"
           >
-            ALPHA
+            AB7 GYM
           </text>
 
           {/* Underline */}
           <line
             className="alpha-intro-underline"
             x1="85"
-            y1="232"
+            y1="240"
             x2="155"
-            y2="232"
+            y2="240"
             stroke="currentColor"
             strokeWidth="1"
           />
@@ -127,15 +122,15 @@ export function IntroAnimation() {
           <text
             className="alpha-intro-subline"
             x="120"
-            y="252"
+            y="260"
             textAnchor="middle"
             fontFamily="var(--font-jetbrains), monospace"
             fontSize="9"
-            letterSpacing="3"
+            letterSpacing="4"
             fill="currentColor"
             opacity="0.5"
           >
-            SHARJAH · EST. 2023
+            AJMAN · UAE
           </text>
         </svg>
       </div>
